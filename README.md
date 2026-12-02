@@ -6,35 +6,76 @@ To develop a Django Application to store and retrieve data from a Vehicle Servic
 
 ## DESIGN STEPS
 
-### STEP 1:
-Clone the problem from GitHub
+Step 1: Install Python
 
-### STEP 2:
-Create a new app in Django project
+Download and install Python on your system.
 
-### STEP 3:
-Enter the code for admin.py and models.py
+Step 2: Install Django
 
-### STEP 4:
-Detect changes and create migration files that describe how to modify the database schema
+Open Command Prompt and execute:
 
-### STEP 5:
-Execute the migration files and update the database schema to match your Django models
+pip install django
 
-### STEP 6:
-Create a superuser with full access rights to all models and data through the admin interface.
+Step 3: Create Django Project
 
-### STEP 7:
-Apply the migration files of the created app to the database
+django-admin startproject fooddelivery
+cd fooddelivery
 
-### STEP 8:
-Execute Django admin using localhost and create details for 10 entries
+Step 4: Create Django Application
 
+python manage.py startapp orders
+
+Step 5: Create Database Models
+
+Create models for restaurants, food items, customers and orders in the models.py file.
+
+Step 6: Configure Database
+
+Register the application in settings.py and configure the database using Django ORM.
+
+Step 7: Apply Migrations
+
+python manage.py makemigrations
+python manage.py migrate
+
+Step 8: Create Views and Templates
+
+Create views and HTML pages to display restaurants, food items and customer orders.
+
+Step 9: Run the Django Server
+
+python manage.py runserver
+
+Step 10: Open the Application
+
+Open the browser and enter:
+
+http://127.0.0.1:8000/
 ## PROGRAM
 
+from django.db import models
+
+class Restaurant(models.Model):
+    name = models.CharField(max_length=100)
+    location = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
 
 
-## OUTPUT
+class FoodItem(models.Model):
+    restaurant = models.ForeignKey(
+        Restaurant, on_delete=models.CASCADE
+    )
+    name = models.CharField(max_length=100)
+    price = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+
+
+
+## OUTPUT:The online food delivery application displays restaurant details, food items and order management options.
 
 
 
